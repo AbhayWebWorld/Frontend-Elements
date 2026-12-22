@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button 5</title>
+<style>
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px;
+    background: #f4f4f5;
+    color: #18181b;
+    font-family: Arial, sans-serif;
+  }
+  .button-gallery {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+  }
+  .button-demo {
+    min-width: 220px;
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/grumpy-vampirebat-43
+     MIT License, Copyright (c) kamehame-ha (kameHame HA) */
+  .uv-github-send {
+    display: flex; justify-content: center; align-items: center; padding: 10px 15px;
+    gap: 15px; background-color: #007ACC; outline: 3px #007ACC solid;
+    outline-offset: -3px; border-radius: 5px; border: none; cursor: pointer; transition: 400ms;
+  }
+  .uv-github-send .uv-text { color: white; font-weight: 700; font-size: 1em; transition: 400ms; margin: 0; }
+  .uv-github-send svg path { transition: 400ms; }
+  .uv-github-send:hover { background-color: transparent; }
+  .uv-github-send:hover .uv-text { color: #007ACC; }
+  .uv-github-send:hover svg path { fill: #007ACC; }
+
+  /* From Uiverse.io by AqFox - https://uiverse.io/AqFox/fat-ladybug-84
+     MIT License, Copyright (c) AqFox (Aquilix) */
+  .uv-fat-ladybug {
+    --uv-c: #fff;
+    background: linear-gradient(90deg, #0000 33%, #fff5, #0000 67%) var(--uv-p,100%)/300% no-repeat, #004dff;
+    color: #0000; border: none; transform: perspective(500px) rotateY(calc(20deg * var(--uv-i,-1)));
+    text-shadow: calc(var(--uv-i,-1) * .08em) -.01em 0 var(--uv-c), calc(var(--uv-i,-1) * -.08em) .01em 2px #0004;
+    outline-offset: .1em; transition: .3s; font-family: system-ui,sans-serif; font-weight: bold;
+    font-size: 2rem; margin: 0; cursor: pointer; padding: .1em .3em;
+  }
+  .uv-fat-ladybug:hover, .uv-fat-ladybug:focus-visible { --uv-p: 0%; --uv-i: 1; }
+  .uv-fat-ladybug:active { text-shadow: none; color: var(--uv-c); box-shadow: inset 0 0 9e9q #0005; transition: 0s; }
+
+  /* From Uiverse.io by aguerquin - https://uiverse.io/aguerquin/pretty-bat-39
+     MIT License, Copyright (c) aguerquin (Alexis Guerquin) */
+  .uv-github-cube { display: flex; border: 3px #fff solid; width: fit-content; height: fit-content; cursor: pointer; }
+  .uv-github-cube .uv-icon { background-color: #fff; padding: 10px 10px 5px; }
+  .uv-github-cube .uv-icon svg { width: 25px; height: 25px; }
+  .uv-github-cube .uv-cube { position: relative; transition: all .4s; transform-style: preserve-3d; width: 200px; height: 20px; }
+  .uv-github-cube:hover { border-color: #ff98a2; }
+  .uv-github-cube:hover .uv-cube { transform: rotateX(90deg); }
+  .uv-github-cube .uv-side { position: absolute; height: 47px; width: 200px; display: flex; font-size: .8em; justify-content: center; align-items: center; text-transform: uppercase; letter-spacing: .5px; font-weight: bold; }
+  .uv-github-cube .uv-top { background: #ff98a2; color: #fff; transform: rotateX(-90deg) translate3d(0,13.5px,2em); }
+  .uv-github-cube .uv-front { background: #222229; color: #fff; transform: translate3d(0,0,1em); }
+
+  /* From Uiverse.io by AatreyuShau - https://uiverse.io/AatreyuShau/brown-baboon-8
+     MIT License, Copyright (c) AatreyuShau (Rusty) */
+  .uv-notebook {
+    position: relative; text-align: center; transition: .3s ease-in-out; cursor: pointer;
+    background-color: transparent; filter: url(#uv-handDrawnNoise); display: inline-flex; align-items: center;
+    user-select: none; font-family: "Courier New", monospace; font-size: 1.5rem; font-weight: bold;
+    padding: 1em; border: 0; border-radius: 2rem; box-shadow: #33333366 4px 4px 0 1px;
+    animation: uv-idle 1s infinite ease-in-out;
+  }
+  .uv-notebook .uv-highlight { position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    fill: rgba(255,225,0,.5); stroke: rgba(255,225,0,.5); stroke-width: 10; stroke-linecap: round;
+    pointer-events: none; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset .5s ease-in-out; }
+  @keyframes uv-idle { 0%,100% { filter: url(#uv-handDrawnNoise); } 50% { rotate: 2.5deg; filter: url(#uv-handDrawnNoise2); } }
+  .uv-notebook .uv-cosm { fill: #33333366; transition: .3s ease-out; scale: .5; position: absolute; translate: calc(-100% + 24px) 1.5rem; }
+  .uv-notebook:hover { rotate: -2.5deg; animation: uv-hover 2.5s infinite ease-in-out; }
+  .uv-notebook:hover .uv-highlight { stroke-dashoffset: 0; }
+  .uv-notebook:active .uv-highlight { stroke-dashoffset: 1000; animation: uv-highlight 5s infinite, uv-col .5s forwards; stroke: #bc4e2666; }
+  @keyframes uv-col { to { stroke: #1c98eb66; } }
+  @keyframes uv-highlight { 0%,100% { stroke-dashoffset: 0; } 25%,50% { stroke-dashoffset: 1000; } }
+  @keyframes uv-hover { 0%,50%,100% { rotate: 0deg; filter: url(#uv-handDrawnNoise); translate: 0 0; } 25%,75% { rotate: -1deg; filter: url(#uv-handDrawnNoise2); translate: 0 -2px; } }
+  .uv-notebook:hover .uv-cosm { rotate: -15deg; translate: calc(-100% + 22px) 1.9rem; }
+  .uv-notebook:active .uv-cosm { fill: #333333f1; rotate: -135deg; translate: calc(-100% + 55px) 1.6rem; animation: none; }
+  .uv-notebook:active { box-shadow: inset #333333f1 4px 4px 0 1px; rotate: -2.5deg; animation: uv-active 1s infinite ease-in-out; }
+  @keyframes uv-active { 0%,100% { filter: url(#uv-handDrawnNoiset); translate: 0 -1px; } 25% { rotate: -3deg; } 50% { filter: url(#uv-handDrawnNoiset2); translate: 0 1px; } 66% { rotate: 1.5deg; } }
+
+  /* From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/wise-walrus-71
+     MIT License, Copyright (c) mobinkakei (Mobeen) */
+  .uv-3d-button { --uv-color1:#1a8516; --uv-color2:#236b19; position:relative; perspective:1000px; padding:1em; background:linear-gradient(var(--uv-color1),var(--uv-color2)); border:0; outline:0; font-size:20px; text-transform:uppercase; letter-spacing:4px; color:#fff; text-shadow:0 10px 10px #000; cursor:pointer; transform:rotateX(70deg) rotateZ(30deg); transform-style:preserve-3d; transition:transform .5s; }
+  .uv-3d-button::before { content:""; width:100%; height:15px; background:var(--uv-color2); position:absolute; bottom:0; right:0; transform:rotateX(90deg); transform-origin:bottom; }
+  .uv-3d-button::after { content:""; width:15px; height:100%; background:var(--uv-color1); position:absolute; top:0; right:0; transform:rotateY(-90deg); transform-origin:right; }
+  .uv-3d-button:hover { transform:rotateX(30deg) rotateZ(0); }
+
+  /* From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/quick-goose-5
+     MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan) */
+  .uv-quick-goose { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); grid-template-areas:"bt-1 bt-2 bt-3" "bt-4 bt-5 bt-6"; position:relative; perspective:800px; padding:0; width:135px; height:47px; transition:all .3s ease-in-out; }
+  .uv-quick-goose:active { transform:scale(.95); }
+  .uv-quick-goose .uv-hover { position:absolute; width:100%; height:100%; z-index:2; }
+  .uv-quick-goose .uv-bt-1 { grid-area:bt-1; } .uv-quick-goose .uv-bt-2 { grid-area:bt-2; } .uv-quick-goose .uv-bt-3 { grid-area:bt-3; } .uv-quick-goose .uv-bt-4 { grid-area:bt-4; } .uv-quick-goose .uv-bt-5 { grid-area:bt-5; } .uv-quick-goose .uv-bt-6 { grid-area:bt-6; }
+  .uv-quick-goose .uv-bt-1:hover ~ button { transform:rotateX(15deg) rotateY(-15deg); box-shadow:-2px -2px #18181888; }
+  .uv-quick-goose .uv-bt-3:hover ~ button { transform:rotateX(15deg) rotateY(15deg); box-shadow:2px -2px #18181888; }
+  .uv-quick-goose .uv-bt-4:hover ~ button { transform:rotateX(-15deg) rotateY(-15deg); box-shadow:-2px 2px #18181888; }
+  .uv-quick-goose .uv-bt-6:hover ~ button { transform:rotateX(-15deg) rotateY(15deg); box-shadow:2px 2px #18181888; }
+  .uv-quick-goose .uv-hover:hover ~ button::before { background:transparent; }
+  .uv-quick-goose .uv-hover:hover ~ button::after { content:"Click"; top:-150%; transform:translate(-50%,0); font-size:34px; color:#f19c2b; }
+  .uv-quick-goose button { position:absolute; padding:0; width:135px; height:47px; background:transparent; font-size:17px; font-weight:900; border:3px solid #f39923; border-radius:12px; transition:all .3s ease-in-out; }
+  .uv-quick-goose button::before { content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:135px; height:47px; background:#f5ae51; border-radius:12px; transition:all .3s ease-in-out; z-index:-1; }
+  .uv-quick-goose button::after { content:"Hover"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:135px; height:47px; background:transparent; font-size:17px; font-weight:900; line-height:47px; color:#fff; border:0; border-radius:12px; transition:all .3s ease-in-out; z-index:2; }
+  @keyframes uv-shake { 0%,100% { left:50%; } 25% { left:54%; } 50% { left:48%; } 75% { left:52%; } }
+
+  /* From Uiverse.io by abrahamcalsin - https://uiverse.io/abrahamcalsin/sour-donkey-65
+     MIT License, Copyright (c) abrahamcalsin (Abraham Calsin) */
+  .uv-sour-donkey { position:relative; display:flex; justify-content:center; align-items:center; border-radius:5px; background:#183153; font-family:"Montserrat",sans-serif; box-shadow:0 6px 24px #0003; overflow:hidden; cursor:pointer; border:0; padding:0; }
+  .uv-sour-donkey::after { content:""; width:0; height:100%; background:#ffd401; position:absolute; transition:all .4s ease-in-out; right:0; }
+  .uv-sour-donkey:hover::after { right:auto; left:0; width:100%; }
+  .uv-sour-donkey span { text-align:center; width:100%; padding:18px 25px; color:#fff; font-size:1.125em; font-weight:700; letter-spacing:.3em; z-index:1; transition:all .3s ease-in-out; }
+  .uv-sour-donkey:hover span { color:#183153; animation:uv-scale-up .3s ease-in-out; }
+  @keyframes uv-scale-up { 50% { transform:scale(.95); } }
+
+  /* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/cuddly-turkey-5
+     MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) */
+  .uv-cuddly-turkey { position:relative; width:120px; height:40px; background:#000; display:flex; align-items:center; color:#fff; flex-direction:column; justify-content:center; border:0; padding:12px; gap:12px; border-radius:8px; cursor:pointer; }
+  .uv-cuddly-turkey::before { content:""; position:absolute; inset:0; left:-4px; top:-1px; margin:auto; width:128px; height:48px; border-radius:10px; background:linear-gradient(-45deg,#e81cff,#40c9ff); z-index:-1; pointer-events:none; transition:all .6s cubic-bezier(.175,.885,.32,1.275); }
+  .uv-cuddly-turkey::after { content:""; z-index:-1; position:absolute; inset:0; background:linear-gradient(-45deg,#fc00ff,#00dbde); transform:translate3d(0,0,0) scale(.95); filter:blur(20px); }
+  .uv-cuddly-turkey:hover::after { filter:blur(30px); }
+  .uv-cuddly-turkey:hover::before { transform:rotate(-180deg); }
+  .uv-cuddly-turkey:active::before { scale:.7; }
+
+  /* From Uiverse.io by Sergestra - https://uiverse.io/Sergestra/angry-dragonfly-60
+     MIT License, Copyright (c) Sergestra (Sergio Estrada) */
+  .uv-angry-dragonfly { outline:0; border:0; display:flex; flex-direction:column; width:100%; max-width:140px; height:50px; border-radius:.5em; box-shadow:0 .625em 1em #1e8fff59; overflow:hidden; cursor:pointer; padding:0; }
+  .uv-angry-dragonfly > div { transform:translateY(0); width:100%; transition:.6s cubic-bezier(.16,1,.3,1); }
+  .uv-angry-dragonfly > div span { display:flex; align-items:center; justify-content:space-between; height:50px; padding:.75em 1.125em; }
+  .uv-angry-dragonfly > div:first-child { background:#1e90ff; }
+  .uv-angry-dragonfly > div:nth-child(2) { background:#21dc62; }
+  .uv-angry-dragonfly:hover { box-shadow:0 .625em 1em #21dc6259; }
+  .uv-angry-dragonfly:hover > div { transform:translateY(-50px); }
+  .uv-angry-dragonfly p { margin:0; font-size:17px; font-weight:bold; color:#fff; }
+
+  /* From Uiverse.io by Creatlydev - https://uiverse.io/Creatlydev/fresh-goose-83
+     MIT License, Copyright (c) Creatlydev (Samir Yangua Ruiz) */
+  .uv-fresh-goose { cursor:pointer; border:0; background:#7808d0; color:#fff; width:100px; height:100px; border-radius:50%; overflow:hidden; position:relative; display:grid; place-content:center; transition:background 300ms,transform 200ms; font-weight:600; }
+  .uv-fresh-goose .uv-button-text { position:absolute; inset:0; animation:uv-text-rotation 8s linear infinite; margin:0; }
+  .uv-fresh-goose .uv-button-text > span { position:absolute; transform:rotate(calc(19deg * var(--index))); inset:7px; }
+  .uv-fresh-goose .uv-button-circle { position:relative; width:40px; height:40px; overflow:hidden; background:#fff; color:#7808d0; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .uv-fresh-goose .uv-button-icon-copy { position:absolute; transform:translate(-150%,150%); }
+  .uv-fresh-goose:hover { background:#000; transform:scale(1.05); }
+  .uv-fresh-goose:hover .uv-button-icon { color:#000; }
+  .uv-fresh-goose:hover .uv-button-icon:first-child { transition:transform .3s ease-in-out; transform:translate(150%,-150%); }
+  .uv-fresh-goose:hover .uv-button-icon-copy { transition:transform .3s ease-in-out .1s; transform:translate(0); }
+  @keyframes uv-text-rotation { to { rotate:360deg; } }
+
+  /* From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/dull-mole-49
+     MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran) */
+  .uv-voltage { position:relative; }
+  .uv-voltage button { color:#fff; background:#0D1127; padding:1rem 3rem; border-radius:5rem; border:5px solid #5978F3; font-size:1.2rem; line-height:1em; letter-spacing:.075em; transition:background .3s; }
+  .uv-voltage button:hover { cursor:pointer; background:#0F1C53; }
+  .uv-voltage button:hover + svg, .uv-voltage button:hover + svg + .uv-dots { opacity:1; }
+  .uv-voltage > svg { display:block; position:absolute; top:-.75em; left:-.25em; width:calc(100% + .5em); height:calc(100% + 1.5em); pointer-events:none; opacity:0; transition:opacity .4s; transition-delay:.1s; overflow:visible; }
+  .uv-voltage > svg path { stroke-dasharray:100; filter:url(#uv-glow); }
+  .uv-voltage > svg path.uv-line-1 { stroke:#f6de8d; stroke-dashoffset:0; animation:uv-spark-1 3s linear infinite; }
+  .uv-voltage > svg path.uv-line-2 { stroke:#6bfeff; stroke-dashoffset:500; animation:uv-spark-2 3s linear infinite; }
+  .uv-voltage .uv-dots { opacity:0; transition:opacity .3s; transition-delay:.4s; }
+  .uv-voltage .uv-dot { width:1rem; height:1rem; background:#fff; border-radius:100%; position:absolute; opacity:0; }
+  .uv-voltage .uv-dot-1 { top:0; left:20%; animation:uv-fly-up 3s linear infinite; }
+  .uv-voltage .uv-dot-2 { top:0; left:55%; animation:uv-fly-up 3s linear infinite .5s; }
+  .uv-voltage .uv-dot-3 { top:0; left:80%; animation:uv-fly-up 3s linear infinite 1s; }
+  .uv-voltage .uv-dot-4 { bottom:0; left:30%; animation:uv-fly-down 3s linear infinite 2.5s; }
+  .uv-voltage .uv-dot-5 { bottom:0; left:65%; animation:uv-fly-down 3s linear infinite 1.5s; }
+  @keyframes uv-spark-1 { to { stroke-dashoffset:-1000; } }
+  @keyframes uv-spark-2 { to { stroke-dashoffset:-500; } }
+  @keyframes uv-fly-up { 0% {opacity:0;transform:translateY(0) scale(.2)} 5% {opacity:1;transform:translateY(-1.5rem) scale(.4)} 10%,100% {opacity:0;transform:translateY(-3rem) scale(.2)} }
+  @keyframes uv-fly-down { 0% {opacity:0;transform:translateY(0) scale(.2)} 5% {opacity:1;transform:translateY(1.5rem) scale(.4)} 10%,100% {opacity:0;transform:translateY(3rem) scale(.2)} }
+
+  @media (max-width:600px) {
+    body { padding:16px; }
+    .button-demo { min-width: min(100%, 260px); }
+  }
+
+body { min-height:100vh; display:flex; align-items:center; justify-content:center; }
+.button-gallery { width:auto; }
+.button-demo { min-width:0; min-height:0; }
+</style>
+</head>
+<body>
+<main class="button-gallery">
+<section class="button-demo">
+<button class="uv-3d-button" type="button">3D button</button>
+</section>
+</main>
+
+</body>
+</html>
